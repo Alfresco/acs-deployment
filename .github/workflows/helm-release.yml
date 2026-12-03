@@ -30,7 +30,7 @@ jobs:
 
       - name: Publish chart
         uses: >-
-          Alfresco/alfresco-build-tools/.github/actions/dbp-charts/publish-chart@v19.16.0
+          Alfresco/alfresco-build-tools/.github/actions/dbp-charts/publish-chart@v19.17.0
         with:
           chart_name: alfresco-content-services
           github_token: ${{ steps.app-token.outputs.token }}
