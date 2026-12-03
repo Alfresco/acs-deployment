@@ -13,19 +13,19 @@ alfresco-transform-service:
       tag: 4.5.0
   pdfrenderer:
     image:
-      tag: 5.5.0
+      tag: 5.6.0-A.1
   imagemagick:
     image:
-      tag: 5.5.0
+      tag: 5.6.0-A.1
   libreoffice:
     image:
-      tag: 5.5.0
+      tag: 5.6.0-A.1
   tika:
     image:
-      tag: 5.5.0
+      tag: 5.6.0-A.1
   transformmisc:
     image:
-      tag: 5.5.0
+      tag: 5.6.0-A.1
   filestore:
     image:
       tag: 4.5.0
@@ -44,25 +44,25 @@ alfresco-search-enterprise:
   liveIndexing:
     mediation:
       image:
-        tag: 5.10.0
+        tag: 5.11.0-A.2
     content:
       image:
-        tag: 5.10.0
+        tag: 5.11.0-A.2
     metadata:
       image:
-        tag: 5.10.0
+        tag: 5.11.0-A.2
     path:
       image:
-        tag: 5.10.0
+        tag: 5.11.0-A.2
   reindexing:
     image:
-      tag: 5.10.0
+      tag: 5.11.0-A.2
 alfresco-digital-workspace:
   image:
-    tag: 8.1.0-46020031360
+    tag: 8.1.0-47131711354
 alfresco-control-center:
   image:
-    tag: 11.1.0-46020031360
+    tag: 11.1.0-47131711354
 postgresql:
   image:
     tag: 16.5
