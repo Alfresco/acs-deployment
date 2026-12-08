@@ -57,4 +57,4 @@ dependencies:
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.2.0-alpha.0
 digest: sha256:34a01f81e5708fa7738b2153e9d65379678d39cfdbd247df4d9abe0e58cfaa58
-generated: "2026-12-08T20:36:41.570092+05:30"
+generated: "2026-12-08T20:23:51.555735+05:30"
