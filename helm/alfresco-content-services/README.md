@@ -27,7 +27,7 @@ Please refer to the [documentation](https://github.com/Alfresco/acs-deployment/b
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-digital-workspace(alfresco-adf-app) | 0.9.0-alpha.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-ai-transformer | 3.9.0-alpha.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-audit-storage | 0.12.0-alpha.0 |
-| https://alfresco.github.io/alfresco-helm-charts/ | alfresco-common | 5.1.0 |
+| https://alfresco.github.io/alfresco-helm-charts/ | alfresco-common | 6.0.0-alpha.3 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-connector-cic | 0.2.0-alpha.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-connector-ms365 | 3.9.0-alpha.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-connector-msteams | 2.9.0-alpha.0 |

@@ -1,7 +1,7 @@
 dependencies:
 - name: alfresco-common
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 5.1.0
+  version: 6.0.0-alpha.3
 - name: postgres
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.8.0
@@ -56,5 +56,5 @@ dependencies:
 - name: alfresco-connector-cic
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.2.0-alpha.0
-digest: sha256:7bdb44032d46c4ef62581c7af1c0ef5adb2e1e62902334963d2f4594c676d095
-generated: "2026-12-08T19:53:02.124475+05:30"
+digest: sha256:34a01f81e5708fa7738b2153e9d65379678d39cfdbd247df4d9abe0e58cfaa58
+generated: "2026-12-08T20:36:41.570092+05:30"
