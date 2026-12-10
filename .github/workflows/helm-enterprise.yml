@@ -127,6 +127,18 @@ jobs:
           helm repo add self https://alfresco.github.io/alfresco-helm-charts/
           helm repo add elastic https://helm.elastic.co/
 
+      - name: TEMP create strict index template as soon as Elasticsearch answers
+        run: |
+          mkdir -p /tmp/es-debug
+          while true; do
+            if kubectl exec acs-elasticsearch-es-0 -- curl -sf -XPUT localhost:9200/_index_template/alfresco-strict -H 'Content-Type: application/json' -d '{"index_patterns":["alfresco"],"template":{"mappings":{"dynamic":"strict"}}}' >> /tmp/es-debug/template.log 2>&1; then
+              echo " template created $(date -u +%T.%N)" >> /tmp/es-debug/template.log
+              kubectl exec acs-elasticsearch-es-0 -- curl -s -o /dev/null -w 'alfresco index status at template creation: %{http_code}\n' -I localhost:9200/alfresco >> /tmp/es-debug/template.log 2>&1
+              break
+            fi
+            sleep 1
+          done &
+
       - name: Helm install
         id: helm_install
         run: >-
