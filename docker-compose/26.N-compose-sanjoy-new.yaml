@@ -42,7 +42,7 @@ services:
         -Didentity-service.authentication.enabled=true
         -Didentity-service.resource=prototype-acs-client
         -Didentity-service.public-client=false
-        -Didentity-service.credentials.secret=hyx_cs_CmH7WITjwGZUUPhyVLIdaAxCeE8lGMIeVEyyyCe6GqjI7ZPQyB
+        -Didentity-service.credentials.secret=
         -Didentity-service.principal-attribute=preferred_username
         -Didentity-service.realm=
     healthcheck:
@@ -150,7 +150,7 @@ services:
         -Daims.authServerUrl=https://auth.iam.dev.experience.hyland.com/idp
         -Daims.sslRequired=none
         -Daims.publicClient=false
-        -Daims.secret=hyx_cs_dBtEcH8LNpzSzeaEOodvVTDpoUH8yUI1jtSDLGMg0qYR3w04GT
+        -Daims.secret=
         -Daims.autodetectBearerOnly=true
         -Daims.alwaysRefreshToken=true
         -Daims.principalAttribute=
