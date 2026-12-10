@@ -17,7 +17,7 @@ services:
   alfresco:
 #    image: quay.io/alfresco/alfresco-content-repository:26.2.2
 #    image: alfresco/alfresco-governance-repository-enterprise-base:latest
-    image: quay.io/alfresco/alfresco-governance-repository-enterprise:26.3.0-A.20
+    image: quay.io/alfresco/alfresco-governance-repository-enterprise:26.3.0-A.34
     mem_limit: 1900m
     environment:
       JAVA_TOOL_OPTIONS: >-
@@ -30,6 +30,7 @@ services:
         -Dmetadata-keystore.metadata.password=oKIWzVdEdA
         -Dmetadata-keystore.metadata.algorithm=DESede
       JAVA_OPTS: >-
+        -Daction.mail.allowedGroups=MAIL_SENDERS,SUPPORT,GANGS
         -Ddb.driver=org.postgresql.Driver
         -Ddb.username=alfresco
         -Ddb.password=alfresco
@@ -67,12 +68,13 @@ services:
       start_period: 1m
     volumes:
       - /usr/local/tomcat/alf_data
+      - ./custom-log4j2.properties:/usr/local/tomcat/shared/classes/alfresco/extension/custom-log4j2.properties
     extends:
       file: commons/base.yaml
       service: alfresco
   transform-router:
     mem_limit: 512m
-    image: quay.io/alfresco/alfresco-transform-router:4.4.4-A.7
+    image: quay.io/alfresco/alfresco-transform-router:4.5.0-A.4
     environment:
       JAVA_OPTS: >-
         -XX:MinRAMPercentage=50
@@ -95,7 +97,7 @@ services:
       shared-file-store:
         condition: service_healthy
   transform-core-aio:
-    image: quay.io/alfresco/alfresco-transform-core-aio:5.4.4-A.6
+    image: quay.io/alfresco/alfresco-transform-core-aio:5.5.0-A.6
     mem_limit: 1536m
     environment:
       JAVA_OPTS: >-
@@ -120,7 +122,7 @@ services:
       shared-file-store:
         condition: service_healthy
   shared-file-store:
-    image: quay.io/alfresco/alfresco-shared-file-store:4.4.4-A.7
+    image: quay.io/alfresco/alfresco-shared-file-store:4.5.0-A.4
     mem_limit: 512m
     environment:
       JAVA_OPTS: >-
@@ -141,7 +143,7 @@ services:
   share:
 #    image: quay.io/alfresco/alfresco-share:26.2.2
 #    image: alfresco/alfresco-governance-share-enterprise-base:latest
-    image: quay.io/alfresco/alfresco-governance-share-enterprise:26.3.0-A.20
+    image: quay.io/alfresco/alfresco-governance-share-enterprise:26.3.0-A.34
     mem_limit: 1g
     environment:
       CSRF_FILTER_ORIGIN: http://localhost:8080
@@ -223,7 +225,7 @@ services:
       retries: 5
       start_period: 30s
   search:
-    image: quay.io/alfresco/alfresco-elasticsearch-live-indexing:5.9.0-A.1
+    image: quay.io/alfresco/alfresco-elasticsearch-live-indexing:5.10.0-A.7
     mem_limit: 1g
     environment:
       ALFRESCO_ACCEPTED_CONTENT_MEDIA_TYPES_CACHE_BASE_URL: >-
@@ -246,7 +248,7 @@ services:
       shared-file-store:
         condition: service_healthy
   search-reindexing:
-    image: quay.io/alfresco/alfresco-elasticsearch-reindexing:5.9.0-A.1
+    image: quay.io/alfresco/alfresco-elasticsearch-reindexing:5.10.0-A.7
     mem_limit: 1g
     restart: on-failure:5
     environment:
@@ -286,7 +288,7 @@ services:
       retries: 5
       start_period: 5s
   audit-storage:
-    image: quay.io/alfresco/alfresco-audit-storage:1.3.4-A.4
+    image: quay.io/alfresco/alfresco-audit-storage:1.4.0-A.3
     mem_limit: 512m
     environment:
       SPRING_ACTIVEMQ_BROKERURL: failover:(nio://activemq:61616)?timeout=3000
@@ -338,7 +340,7 @@ services:
         condition: service_started
 
   digital-workspace:
-    image: quay.io/alfresco/alfresco-digital-workspace:8.0.0
+    image: quay.io/alfresco/alfresco-digital-workspace:8.1.0-45177887046
     mem_limit: 128m
     environment:
       APP_CONFIG_PROVIDER: "ECM"
@@ -357,7 +359,7 @@ services:
       file: commons/base.yaml
       service: digital-workspace
   control-center:
-    image: quay.io/alfresco/alfresco-control-center:11.1.0-32721605484
+    image: quay.io/alfresco/alfresco-control-center:11.1.0-45177887046
     mem_limit: 128m
     environment:
       APP_CONFIG_PROVIDER: "ECM"
@@ -377,7 +379,7 @@ services:
       file: commons/base.yaml
       service: proxy
   sync-service:
-    image: quay.io/alfresco/service-sync:5.3.6-A.3
+    image: quay.io/alfresco/service-sync:5.3.8-A.2
     mem_limit: 1g
     environment:
       JAVA_OPTS: >-
