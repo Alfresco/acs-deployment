@@ -166,6 +166,7 @@ jobs:
           --values test/enterprise-integration-test-values.yaml
           ${{ steps.configurable-extra-values.outputs.helm_install_params }}
           --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ORG_ALFRESCO=DEBUG
+          --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ROUTE=DEBUG
           --wait --timeout ${{ env.HELM_INSTALL_TIMEOUT }}
 
       - name: Spit cluster status after Helm install
@@ -215,7 +216,10 @@ jobs:
           es 'localhost:9200/_cat/indices?v' | tee indices.txt
           kubectl port-forward deploy/acs-activemq 8161:8161 > /dev/null 2>&1 &
           sleep 3
-          curl -s -u admin:admin -H 'Origin: http://localhost' -w '\nHTTP %{http_code}\n' 'http://localhost:8161/api/jolokia/read/org.apache.activemq:type=Broker,brokerName=*,destinationType=Queue,destinationName=*/QueueSize,ConsumerCount,EnqueueCount,DequeueCount,InFlightCount' > activemq-queues.json || true
+          curl -s -u admin:admin -H 'Origin: http://localhost' -H 'Content-Type: application/json' -w '\nHTTP %{http_code}\n' -XPOST http://localhost:8161/api/jolokia -d '{"type":"read","mbean":"org.apache.activemq:type=Broker,brokerName=*,destinationType=Queue,destinationName=*","attribute":["QueueSize","ConsumerCount","EnqueueCount","DequeueCount","InFlightCount"]}' > activemq-queues.json || true
+          kubectl exec deploy/acs-content -- sh -c 'kill -3 1' || true
+          kubectl exec alfresco-search-enterprise-mediation-0 -- sh -c 'kill -3 1' || true
+          sleep 2
           es 'localhost:9200/alfresco/_mapping' > mapping.json
           es 'localhost:9200/alfresco/_settings' > settings.json
           echo "### mapping of key fields"
