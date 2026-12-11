@@ -2,6 +2,9 @@
 # In case of any changes, please remember that values may need to be updated in
 # `docs/helm/values/local-dev_values.yaml` as well
 alfresco-repository:
+  initContainers:
+    createIndexTemplate:
+      enabled: true
   resources:
     requests:
       cpu: "0.01"

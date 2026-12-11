@@ -167,7 +167,6 @@ jobs:
           ${{ steps.configurable-extra-values.outputs.helm_install_params }}
           --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ORG_ALFRESCO=DEBUG
           --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ROUTE=DEBUG
-          --set alfresco-repository.initContainers.createIndexTemplate.enabled=true
           --wait --timeout ${{ env.HELM_INSTALL_TIMEOUT }}
 
       - name: Spit cluster status after Helm install
