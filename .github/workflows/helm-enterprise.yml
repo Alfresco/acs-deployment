@@ -127,17 +127,32 @@ jobs:
           helm repo add self https://alfresco.github.io/alfresco-helm-charts/
           helm repo add elastic https://helm.elastic.co/
 
-      - name: TEMP create strict index template as soon as Elasticsearch answers
+      - name: TEMP write to the alfresco index as early as possible, with the strict template in half of the jobs
+        env:
+          WITH_TEMPLATE: ${{ (matrix.values == 'values.yaml' || matrix.values == '23.N_values.yaml') && 'yes' || 'no' }}
         run: |
           mkdir -p /tmp/es-debug
+          cat > /tmp/race-probe.sh <<'PROBE'
+          until curl -sf -o /dev/null localhost:9200; do sleep 1; done
+          if [ "$1" = yes ]; then
+            curl -s -XPUT localhost:9200/_index_template/alfresco-strict -H 'Content-Type: application/json' -d '{"index_patterns":["alfresco"],"template":{"mappings":{"dynamic":"strict"}}}'
+            echo " template created"
+          fi
           while true; do
-            if kubectl exec acs-elasticsearch-es-0 -- curl -sf -XPUT localhost:9200/_index_template/alfresco-strict -H 'Content-Type: application/json' -d '{"index_patterns":["alfresco"],"template":{"mappings":{"dynamic":"strict"}}}' >> /tmp/es-debug/template.log 2>&1; then
-              echo " template created $(date -u +%T.%N)" >> /tmp/es-debug/template.log
-              kubectl exec acs-elasticsearch-es-0 -- curl -s -o /dev/null -w 'alfresco index status at template creation: %{http_code}\n' -I localhost:9200/alfresco >> /tmp/es-debug/template.log 2>&1
+            code=$(curl -s -o /dev/null -w '%{http_code}' -XPUT localhost:9200/alfresco/_doc/race-probe -H 'Content-Type: application/json' -d '{"STANDARD_ANCESTOR":"probe","PATH":"probe","cm%3Aname":"probe"}')
+            echo "$code"
+            if [ "$code" = 201 ] || [ "$code" = 200 ]; then
+              date -u +%T.%N
+              curl -s -o /dev/null -XDELETE localhost:9200/alfresco/_doc/race-probe
               break
             fi
-            sleep 1
-          done &
+          done | uniq -c
+          PROBE
+          echo "with template: $WITH_TEMPLATE" > /tmp/es-debug/probe.log
+          (
+            until kubectl exec acs-elasticsearch-es-0 -- true 2>/dev/null; do sleep 1; done
+            kubectl exec -i acs-elasticsearch-es-0 -- sh -s "$WITH_TEMPLATE" < /tmp/race-probe.sh >> /tmp/es-debug/probe.log 2>&1
+          ) &
 
       - name: Helm install
         id: helm_install
