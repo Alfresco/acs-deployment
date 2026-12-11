@@ -91,10 +91,10 @@ alfresco-connector-cic:
 elasticsearch:
   elasticsearch:
     image:
-      tag: 8.17.10
+      tag: 9.5.7
   kibana:
     image:
-      tag: 8.17.1
+      tag: 9.5.7
 alfresco-audit-storage:
   image:
     tag: 1.4.0
