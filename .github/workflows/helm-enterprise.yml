@@ -129,7 +129,7 @@ jobs:
 
       - name: TEMP write to the alfresco index as early as possible, with the strict template in every job
         env:
-          WITH_TEMPLATE: 'yes'
+          WITH_TEMPLATE: 'no'
         run: |
           mkdir -p /tmp/es-debug
           cat > /tmp/race-probe.sh <<'PROBE'
@@ -167,6 +167,7 @@ jobs:
           ${{ steps.configurable-extra-values.outputs.helm_install_params }}
           --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ORG_ALFRESCO=DEBUG
           --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ROUTE=DEBUG
+          --set alfresco-repository.initContainers.createIndexTemplate.enabled=true
           --wait --timeout ${{ env.HELM_INSTALL_TIMEOUT }}
 
       - name: Spit cluster status after Helm install
