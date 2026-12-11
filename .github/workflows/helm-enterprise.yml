@@ -127,9 +127,9 @@ jobs:
           helm repo add self https://alfresco.github.io/alfresco-helm-charts/
           helm repo add elastic https://helm.elastic.co/
 
-      - name: TEMP write to the alfresco index as early as possible, with the strict template in half of the jobs
+      - name: TEMP write to the alfresco index as early as possible, with the strict template in every job
         env:
-          WITH_TEMPLATE: ${{ (matrix.values == 'values.yaml' || matrix.values == '23.N_values.yaml') && 'yes' || 'no' }}
+          WITH_TEMPLATE: 'yes'
         run: |
           mkdir -p /tmp/es-debug
           cat > /tmp/race-probe.sh <<'PROBE'
