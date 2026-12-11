@@ -127,33 +127,6 @@ jobs:
           helm repo add self https://alfresco.github.io/alfresco-helm-charts/
           helm repo add elastic https://helm.elastic.co/
 
-      - name: TEMP write to the alfresco index as early as possible, with the strict template in every job
-        env:
-          WITH_TEMPLATE: 'no'
-        run: |
-          mkdir -p /tmp/es-debug
-          cat > /tmp/race-probe.sh <<'PROBE'
-          until curl -sf -o /dev/null localhost:9200; do sleep 1; done
-          if [ "$1" = yes ]; then
-            curl -s -XPUT localhost:9200/_index_template/alfresco-strict -H 'Content-Type: application/json' -d '{"index_patterns":["alfresco"],"template":{"mappings":{"dynamic":"strict"}}}'
-            echo " template created"
-          fi
-          while true; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -XPUT localhost:9200/alfresco/_doc/race-probe -H 'Content-Type: application/json' -d '{"STANDARD_ANCESTOR":"probe","PATH":"probe","cm%3Aname":"probe"}')
-            echo "$code"
-            if [ "$code" = 201 ] || [ "$code" = 200 ]; then
-              date -u +%T.%N
-              curl -s -o /dev/null -XDELETE localhost:9200/alfresco/_doc/race-probe
-              break
-            fi
-          done | uniq -c
-          PROBE
-          echo "with template: $WITH_TEMPLATE" > /tmp/es-debug/probe.log
-          (
-            until kubectl exec acs-elasticsearch-es-0 -- true 2>/dev/null; do sleep 1; done
-            kubectl exec -i acs-elasticsearch-es-0 -- sh -s "$WITH_TEMPLATE" < /tmp/race-probe.sh >> /tmp/es-debug/probe.log 2>&1
-          ) &
-
       - name: Helm install
         id: helm_install
         run: >-
@@ -165,8 +138,6 @@ jobs:
           --values helm/${{ matrix.name }}/${{ matrix.values }}
           --values test/enterprise-integration-test-values.yaml
           ${{ steps.configurable-extra-values.outputs.helm_install_params }}
-          --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ORG_ALFRESCO=DEBUG
-          --set alfresco-search-enterprise.liveIndexing.environment.LOGGING_LEVEL_ROUTE=DEBUG
           --wait --timeout ${{ env.HELM_INSTALL_TIMEOUT }}
 
       - name: Spit cluster status after Helm install
@@ -206,50 +177,6 @@ jobs:
         uses: ./.github/actions/helm-test
         with:
           release-name: acs
-
-      - name: TEMP search index diagnostics
-        if: always() && steps.helm_install.outcome != 'skipped'
-        run: |
-          mkdir -p /tmp/es-debug && cd /tmp/es-debug
-          es() { kubectl exec acs-elasticsearch-es-0 -- curl -s -H 'Content-Type: application/json' "$@"; }
-          repo() { curl -s -u admin:admin -H 'Content-Type: application/json' "http://localhost/alfresco/api/-default-/public/search/versions/1/search" -d "$1"; }
-          es 'localhost:9200/_cat/indices?v' | tee indices.txt
-          kubectl port-forward deploy/acs-activemq 8161:8161 > /dev/null 2>&1 &
-          sleep 3
-          curl -s -u admin:admin -H 'Origin: http://localhost' -H 'Content-Type: application/json' -w '\nHTTP %{http_code}\n' -XPOST http://localhost:8161/api/jolokia -d '{"type":"read","mbean":"org.apache.activemq:type=Broker,brokerName=*,destinationType=Queue,destinationName=*","attribute":["QueueSize","ConsumerCount","EnqueueCount","DequeueCount","InFlightCount"]}' > activemq-queues.json || true
-          kubectl exec deploy/acs-content -- sh -c 'kill -3 1' || true
-          kubectl exec alfresco-search-enterprise-mediation-0 -- sh -c 'kill -3 1' || true
-          sleep 2
-          es 'localhost:9200/alfresco/_mapping' > mapping.json
-          es 'localhost:9200/alfresco/_settings' > settings.json
-          echo "### mapping of key fields"
-          jq '.alfresco.mappings | {dynamic, date_detection, dynamic_templates: (.dynamic_templates|length?), fields: (.properties | with_entries(select(.key|test("^(ANCESTOR|PATH|PARENT|PRIMARYPARENT|TYPE|ASPECT|OWNER|READER|DENIED|cm%3Acontent|cm%3Aname|cm%3Acontent.*|METADATA_INDEXING_LAST_UPDATE|CONTENT_INDEXING_LAST_UPDATE|ALIVE)$"))))}' mapping.json
-          echo "### number of mapped fields: $(jq '.alfresco.mappings.properties|length' mapping.json)"
-          es 'localhost:9200/alfresco/_search' -d '{"size":5,"query":{"query_string":{"query":"\"quarterly reconciliation summary\""}}}' > by_text.json
-          es 'localhost:9200/alfresco/_search' -d '{"size":5,"query":{"query_string":{"query":"content AND docx","fields":["cm%3Aname"]}}}' > by_name.json
-          echo "### ES hits by phrase: $(jq '.hits.total.value' by_text.json)  by name: $(jq '.hits.total.value' by_name.json)"
-          echo "### documents found by name"
-          jq '.hits.hits[] | {_id, _source: (._source | with_entries(if (.value|type)=="string" and (.value|length)>300 then .value |= (.[0:300]+"...") else . end))}' by_name.json
-          DOC_ID=$(jq -r '.hits.hits[0]._id // empty' by_name.json)
-          PARENT=$(jq -r '.hits.hits[0]._source.PRIMARYPARENT // .hits.hits[0]._source.PARENT[0] // empty' by_name.json)
-          echo "### doc=$DOC_ID parent=$PARENT"
-          if [ -n "$PARENT" ]; then
-            echo "### parent folder document"
-            es "localhost:9200/alfresco/_doc/$PARENT" | jq '{found, _source}'
-            for q in "TEXT:'quarterly reconciliation summary' AND ANCESTOR:'workspace://SpacesStore/$PARENT'" "TEXT:'quarterly reconciliation summary'" "ANCESTOR:'workspace://SpacesStore/$PARENT'" "PARENT:'workspace://SpacesStore/$PARENT'" "cm:content:'quarterly reconciliation summary'" "cm:name:'content*docx'"; do
-              echo "### repo query: $q"
-              repo "$(jq -n --arg q "$q" '{query:{query:$q}}')" | jq -c '{count: .list.pagination.count, names: [.list.entries[]?.entry.name], error: .error.briefSummary?}'
-            done
-            echo "### ES term query on ANCESTOR"
-            es 'localhost:9200/alfresco/_search' -d "$(jq -n --arg p "$PARENT" '{size:0,query:{term:{ANCESTOR:$p}}}')" | jq -c '.hits.total'
-          fi
-
-      - name: TEMP upload search index diagnostics
-        if: always() && steps.helm_install.outcome != 'skipped'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        with:
-          name: es-debug-${{ matrix.values }}
-          path: /tmp/es-debug
 
       - name: Spit pod metrics logs
         if: always() && steps.metrics-init.outcome != 'skipped'
