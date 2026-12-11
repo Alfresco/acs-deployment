@@ -49,12 +49,12 @@ dependencies:
   version: 3.8.3
 - name: elastic
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 0.7.0
+  version: 0.8.0
 - name: alfresco-audit-storage
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.11.3
 - name: alfresco-connector-cic
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.1.1
-digest: sha256:67654bedcdba79ee55bd69b70428683fdabb2b0e761d883d03253ef09f8920d2
-generated: "2026-10-20T18:40:01.512632851Z"
+digest: sha256:2b104521d6da54678d07d8e39eeaedf9b308b0b8be26132c5ceaf73d024aa9cb
+generated: "2026-12-09T15:33:59.402455+01:00"
