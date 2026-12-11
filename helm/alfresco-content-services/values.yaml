@@ -371,6 +371,8 @@ alfresco-search:
 alfresco-search-enterprise:
   nameOverride: alfresco-search-enterprise
   enabled: true
+  contentMediaTypeCache:
+    refreshTime: "0 * * * * *"
   search:
     existingConfigMap:
       name: *infrastructure_cmName
