@@ -7,15 +7,15 @@ dependencies:
   version: 7.1.6
 - name: alfresco-repository
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 2.0.0
+  version: 2.1.0
 - name: activemq
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 4.2.1
+  version: 5.0.0
 - name: alfresco-share
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 3.0.0
+  version: 3.1.0
 - name: alfresco-adf-app
   repository: https://alfresco.github.io/alfresco-helm-charts/
-  version: 0.8.0
-digest: sha256:d1b53803d029c8723f8d1ab4533cc7d620d57d7b0355e05403bdbd46dc161efe
-generated: "2026-10-20T16:29:09.820412+05:30"
+  version: 0.9.0
+digest: sha256:5b299f18703bbf60e15248d51d8b6b30a9113748d286467ba0ac96071940cdb4
+generated: "2026-12-11T16:57:01.272447628Z"
