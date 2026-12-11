@@ -65,10 +65,10 @@ alfresco-control-center:
     tag: 12.0.0
 postgresql:
   image:
-    tag: 16.5
+    tag: "17.9"
 postgresql-sync:
   image:
-    tag: 16.5
+    tag: "17.9"
 alfresco-sync-service:
   image:
     tag: 5.4.0
