@@ -65,6 +65,8 @@ elasticsearch:
       limits:
         memory: "1Gi"
 alfresco-search-enterprise:
+  contentMediaTypeCache:
+    refreshTime: "0 * * * * *"
   reindexing:
     hookExecution: post-install
     resources:

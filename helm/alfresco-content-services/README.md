@@ -154,7 +154,6 @@ Please refer to the [documentation](https://github.com/Alfresco/acs-deployment/b
 | alfresco-search-community.repository.existingConfigMap.name | string | `"alfresco-infrastructure"` |  |
 | alfresco-search-community.repository.sharedSecret | object | `{"existingSecret":{"keys":{"sharedSecret":"SOLR_SECRET"},"name":"alfresco-search-secret"}}` | Shared secret authenticating the batch indexer against the repository's legacy Solr tracking webscripts API - must match alfresco-repository's configuration.search.solr-secret (here, global.search.sharedSecret via the shared alfresco-search-secret). |
 | alfresco-search-enterprise.ats.existingConfigMap.name | string | `"alfresco-infrastructure"` |  |
-| alfresco-search-enterprise.contentMediaTypeCache.refreshTime | string | `"0 * * * * *"` |  |
 | alfresco-search-enterprise.enabled | bool | `true` |  |
 | alfresco-search-enterprise.liveIndexing.content.image.tag | string | `"5.9.0"` |  |
 | alfresco-search-enterprise.liveIndexing.mediation.image.tag | string | `"5.9.0"` |  |
