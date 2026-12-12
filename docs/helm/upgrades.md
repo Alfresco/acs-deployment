@@ -18,6 +18,22 @@ version in which they have been released.
 
 ## Unreleased
 
+## 10.10.0
+
+* All component charts now depend on `alfresco-common` 6.0.0, and the
+  `activemq` (5.0.0), `postgres` (1.0.0) and `elastic` (1.0.0) subcharts got a
+  major bump for it. Their application versions are unchanged.
+* An explicit empty `securityContext: {}` or `podSecurityContext: {}` in your
+  values no longer gets the hardened defaults; it now renders an empty security
+  context. To keep the defaults, remove the key or set it to `null`. Keep `{}`
+  only if you want no security context.
+* The default pod security context now sets `fsGroup: 1000`, which affects the
+  `alfresco-search-community` and `alfresco-search-enterprise` workloads. Set
+  `podSecurityContext` explicitly if you need a different group.
+* See the [alfresco-helm-charts
+  upgrade notes](https://github.com/Alfresco/alfresco-helm-charts/blob/main/UPGRADES.md)
+  for details.
+
 ## 10.9.0
 
 * The default deployment strategy for the `alfresco-repository`, `share`
