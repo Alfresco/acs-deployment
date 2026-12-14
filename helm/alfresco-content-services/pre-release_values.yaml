@@ -59,10 +59,10 @@ alfresco-search-enterprise:
       tag: 5.11.0-A.3
 alfresco-digital-workspace:
   image:
-    tag: 9.1.0-48745415807
+    tag: 9.1.0-49240475465
 alfresco-control-center:
   image:
-    tag: 12.1.0-48745415807
+    tag: 12.1.0-49240475465
 postgresql:
   image:
     tag: "17.9"
