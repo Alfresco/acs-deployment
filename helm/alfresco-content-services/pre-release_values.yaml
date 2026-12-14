@@ -2,7 +2,7 @@
 # latest version of the chart
 alfresco-repository:
   image:
-    tag: 27.1.0-A.3
+    tag: 27.1.0-A.4
 activemq:
   image:
     repository: quay.io/alfresco/alfresco-activemq
@@ -34,7 +34,7 @@ alfresco-ai-transformer:
     tag: 3.6.0-A.1
 share:
   image:
-    tag: 27.1.0-A.3
+    tag: 27.1.0-A.4
 alfresco-search:
   searchServicesImage:
     tag: 2.1.0-A9
