@@ -65,10 +65,18 @@ alfresco-control-center:
     tag: 12.1.0-48745415807
 postgresql:
   image:
-    tag: "17.9"
+    tag: "19.0"
+  primary:
+    persistence:
+      data:
+        mountPath: /var/lib/postgresql
 postgresql-sync:
   image:
-    tag: "17.9"
+    tag: "19.0"
+  primary:
+    persistence:
+      data:
+        mountPath: /var/lib/postgresql
 alfresco-sync-service:
   image:
     tag: 5.5.0-A.1
