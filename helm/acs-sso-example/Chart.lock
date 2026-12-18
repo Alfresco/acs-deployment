@@ -4,7 +4,7 @@ dependencies:
   version: 13.4.0
 - name: keycloakx
   repository: https://codecentric.github.io/helm-charts
-  version: 7.1.6
+  version: 7.4.0
 - name: alfresco-repository
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 2.1.0
@@ -17,5 +17,5 @@ dependencies:
 - name: alfresco-adf-app
   repository: https://alfresco.github.io/alfresco-helm-charts/
   version: 0.9.0
-digest: sha256:5b299f18703bbf60e15248d51d8b6b30a9113748d286467ba0ac96071940cdb4
-generated: "2026-12-11T16:57:01.272447628Z"
+digest: sha256:f046d49b81f8dbae182c890935982af1c4ad980c7d7a471f494d2563f79f9c3c
+generated: "2026-12-17T18:11:54.142828+01:00"

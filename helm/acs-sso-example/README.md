@@ -41,7 +41,7 @@ deployment is destroyed or rolled back!
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-content-app(alfresco-adf-app) | 0.9.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-repository | 2.1.0 |
 | https://alfresco.github.io/alfresco-helm-charts/ | alfresco-share | 3.1.0 |
-| https://codecentric.github.io/helm-charts | keycloakx | 7.1.6 |
+| https://codecentric.github.io/helm-charts | keycloakx | 7.4.0 |
 | oci://registry-1.docker.io/bitnamicharts | repository-database(postgresql) | 13.4.0 |
 
 ## Values
