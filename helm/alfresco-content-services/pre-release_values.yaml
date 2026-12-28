@@ -2,7 +2,7 @@
 # latest version of the chart
 alfresco-repository:
   image:
-    tag: 27.1.0-A.6
+    tag: 27.1.0-A.7
 activemq:
   image:
     repository: quay.io/alfresco/alfresco-activemq
@@ -34,7 +34,7 @@ alfresco-ai-transformer:
     tag: 3.6.0-A.2
 share:
   image:
-    tag: 27.1.0-A.6
+    tag: 27.1.0-A.7
 alfresco-search:
   searchServicesImage:
     tag: 2.1.0-A9
@@ -59,10 +59,10 @@ alfresco-search-enterprise:
       tag: 5.11.0-A.4
 alfresco-digital-workspace:
   image:
-    tag: 9.1.0-50289384705
+    tag: 9.1.0-51548244108
 alfresco-control-center:
   image:
-    tag: 12.1.0-50289384705
+    tag: 12.1.0-51548244108
 postgresql:
   image:
     tag: "19.0"
@@ -79,13 +79,13 @@ postgresql-sync:
         mountPath: /var/lib/postgresql
 alfresco-sync-service:
   image:
-    tag: 5.5.0-A.1
+    tag: 5.5.0-A.3
 alfresco-connector-ms365:
   image:
-    tag: 2.2.0-A.2
+    tag: 2.2.0-A.3
 alfresco-connector-msteams:
   image:
-    tag: 2.2.0-A.2
+    tag: 2.2.0-A.3
 alfresco-connector-cic:
   liveIngester:
     image:
